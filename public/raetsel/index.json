@@ -1278,5 +1278,29 @@
   "cols": 12,
   "schwierigkeit": 3,
   "status": "veroeffentlicht"
+ },
+ {
+  "id": "r161-8x8-02",
+  "titel": "Rätsel 161 · 8×8",
+  "rows": 8,
+  "cols": 8,
+  "schwierigkeit": 2,
+  "status": "veroeffentlicht"
+ },
+ {
+  "id": "r162-9x13-02",
+  "titel": "Rätsel 162 · 9×13",
+  "rows": 9,
+  "cols": 13,
+  "schwierigkeit": 1,
+  "status": "veroeffentlicht"
+ },
+ {
+  "id": "r163-12x12-04",
+  "titel": "Rätsel 163 · 12×12",
+  "rows": 12,
+  "cols": 12,
+  "schwierigkeit": 3,
+  "status": "veroeffentlicht"
  }
 ]

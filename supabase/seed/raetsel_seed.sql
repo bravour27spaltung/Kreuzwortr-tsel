@@ -8154,3 +8154,146 @@ join woerter w on w.wort = v.wort
 left join fragen_varianten fv on fv.wort_id = w.id and fv.frage = v.frage;
 
 commit;
+-- Automatisch erzeugt von tools/generator/generate_raetsel.py – nicht von Hand bearbeiten.
+-- Voraussetzung: Migrationen, gitter_vorlagen.sql, woerter_seed.sql, fragen_varianten_seed.sql eingespielt.
+-- Idempotent über raetsel.slug. Rätsel mit Prüfhinweisen werden als Entwurf angelegt.
+
+begin;
+
+-- r161-8x8-02
+with neu as (
+  insert into raetsel (slug, titel, gitter_id, status, schwierigkeit, veroeffentlicht_am)
+  select 'r161-8x8-02', 'Rätsel 161 · 8×8', g.id, 'veroeffentlicht', 2, now()
+  from gitter g where g.name = '8x8-02' order by g.id limit 1
+  on conflict (slug) do nothing
+  returning id
+)
+insert into fragen (raetsel_id, wort_id, frage_varianten_id, richtung, start_zeile, start_spalte, laenge)
+select neu.id, w.id, fv.id, v.dir, v.r, v.c, v.len
+from neu cross join (values
+    ('KALB', 'Jungrind', 'A', 1, 4, 4),
+    ('KABUL', 'afghan. Hauptstadt', 'A', 2, 1, 5),
+    ('ADELS', 'Wappen des ...', 'A', 3, 1, 5),
+    ('BETT', 'Mit Matratze', 'A', 4, 1, 4),
+    ('RUHIG', 'still', 'A', 5, 3, 5),
+    ('AROMA', 'Duft und Geschmack', 'A', 6, 3, 5),
+    ('ELF', 'Zahl (10+1)', 'A', 7, 1, 3),
+    ('BAR', 'Lokal', 'A', 7, 5, 3),
+    ('KABINE', 'Zum Umziehen', 'D', 2, 1, 6),
+    ('LADE', 'Ich ... ein', 'D', 1, 2, 4),
+    ('BETRAF', 'anging', 'D', 2, 3, 6),
+    ('KULTUR', 'Bildung', 'D', 1, 4, 6),
+    ('ALS', 'Mehr ... genug', 'D', 1, 5, 3),
+    ('HOB', 'Er ... ab', 'D', 5, 5, 3),
+    ('LIMA', 'peruan. Hauptstadt', 'D', 4, 6, 4),
+    ('BOX', 'Sport mit Handschuhen', 'D', 1, 7, 3),
+    ('GAR', 'Ganz und ...', 'D', 5, 7, 3)
+  ) as v(wort, frage, dir, r, c, len)
+join woerter w on w.wort = v.wort
+left join fragen_varianten fv on fv.wort_id = w.id and fv.frage = v.frage;
+
+-- r162-9x13-02
+with neu as (
+  insert into raetsel (slug, titel, gitter_id, status, schwierigkeit, veroeffentlicht_am)
+  select 'r162-9x13-02', 'Rätsel 162 · 9×13', g.id, 'veroeffentlicht', 1, now()
+  from gitter g where g.name = '9x13-02' order by g.id limit 1
+  on conflict (slug) do nothing
+  returning id
+)
+insert into fragen (raetsel_id, wort_id, frage_varianten_id, richtung, start_zeile, start_spalte, laenge)
+select neu.id, w.id, fv.id, v.dir, v.r, v.c, v.len
+from neu cross join (values
+    ('ANS', '... Werk gehen', 'A', 1, 1, 3),
+    ('HAT', 'Er ... Glück', 'A', 1, 6, 3),
+    ('ALS', 'Mehr ... genug', 'A', 1, 10, 3),
+    ('BOT', 'Er ... Hilfe', 'A', 2, 1, 3),
+    ('REUE', 'Späte ...', 'A', 2, 5, 4),
+    ('HUT', 'Vorsicht', 'A', 2, 10, 3),
+    ('STAB', 'Lang und dünn', 'A', 3, 1, 4),
+    ('STAENDE', 'Buden', 'A', 3, 6, 7),
+    ('AERA', 'Goldene ...', 'A', 4, 1, 4),
+    ('SOMIT', 'Konjunktionaladverb', 'A', 4, 6, 5),
+    ('EHER', 'Je ..., desto', 'A', 5, 4, 4),
+    ('ZAHLEN', 'Ziffern', 'A', 6, 1, 6),
+    ('REGEL', 'Ausnahme bestätigt sie', 'A', 6, 8, 5),
+    ('POLE', 'Nord und Süd', 'A', 7, 2, 4),
+    ('MONACO', 'Fürstentum', 'A', 7, 7, 6),
+    ('OPFERN', 'Geschädigten', 'A', 8, 1, 6),
+    ('MERKT', 'Er ... Unterschied', 'A', 8, 8, 5),
+    ('ABSATZ', 'Verkauf', 'D', 1, 1, 6),
+    ('NOTE', 'Eins bis sechs', 'D', 1, 2, 4),
+    ('APP', 'Auf dem Smartphone', 'D', 6, 2, 3),
+    ('STAR', 'Berühmtheit', 'D', 1, 3, 4),
+    ('HOF', 'Grundstück', 'D', 6, 3, 3),
+    ('BAELLE', 'Kugeln', 'D', 3, 4, 6),
+    ('HEER', 'Truppe zu Land', 'D', 5, 5, 4),
+    ('HESSEN', 'Land am Main', 'D', 1, 6, 6),
+    ('AUTOR', 'Urheber des Buchs', 'D', 1, 7, 5),
+    ('TEAM', 'Gruppe mit Ziel', 'D', 1, 8, 4),
+    ('ROM', 'Stadt der Cäsaren', 'D', 6, 8, 3),
+    ('EIGENE', 'Das ... Haus', 'D', 3, 9, 6),
+    ('AHNT', 'Sie ... Böses', 'D', 1, 10, 4),
+    ('GAR', 'Ganz und ...', 'D', 6, 10, 3),
+    ('LUD', 'Er ... Gäste', 'D', 1, 11, 3),
+    ('HECK', 'Hinterteil', 'D', 5, 11, 4),
+    ('STEG', 'Bootsanleger', 'D', 1, 12, 4),
+    ('LOT', 'Prüft die Senkrechte', 'D', 6, 12, 3)
+  ) as v(wort, frage, dir, r, c, len)
+join woerter w on w.wort = v.wort
+left join fragen_varianten fv on fv.wort_id = w.id and fv.frage = v.frage;
+
+-- r163-12x12-04
+with neu as (
+  insert into raetsel (slug, titel, gitter_id, status, schwierigkeit, veroeffentlicht_am)
+  select 'r163-12x12-04', 'Rätsel 163 · 12×12', g.id, 'veroeffentlicht', 3, now()
+  from gitter g where g.name = '12x12-04' order by g.id limit 1
+  on conflict (slug) do nothing
+  returning id
+)
+insert into fragen (raetsel_id, wort_id, frage_varianten_id, richtung, start_zeile, start_spalte, laenge)
+select neu.id, w.id, fv.id, v.dir, v.r, v.c, v.len
+from neu cross join (values
+    ('DRAMATIK', 'Spannung', 'A', 1, 1, 8),
+    ('UHREN', 'Zeigen die Zeit', 'A', 2, 1, 5),
+    ('HAB', '... und Gut', 'A', 2, 7, 3),
+    ('FEIER', 'Fest', 'A', 3, 1, 5),
+    ('MUEDE', 'schläfrig', 'A', 3, 7, 5),
+    ('TIERE', 'Lebewesen', 'A', 4, 1, 5),
+    ('FRAU', 'Gemahlin', 'A', 4, 8, 4),
+    ('EINSTURZ', 'Zusammenfall', 'A', 5, 4, 8),
+    ('HIT', 'In den Charts', 'A', 6, 9, 3),
+    ('PUB', 'Bar in Dublin', 'A', 7, 2, 3),
+    ('AFFEN', 'Schimpanse und Gorilla', 'A', 7, 6, 5),
+    ('FREI', 'Nicht besetzt', 'A', 8, 1, 4),
+    ('BAR', 'Lokal', 'A', 8, 6, 3),
+    ('EIGNET', 'passt', 'A', 9, 1, 6),
+    ('ODER', '... was?', 'A', 9, 8, 4),
+    ('LOT', 'Prüft die Senkrechte', 'A', 10, 1, 3),
+    ('HEIM', 'Zuhause', 'A', 10, 8, 4),
+    ('DREH', 'Den ... raushaben', 'A', 11, 1, 4),
+    ('SPENDE', 'Gabe', 'A', 11, 6, 6),
+    ('DUFT', 'Wohlgeruch', 'D', 1, 1, 4),
+    ('FELD', 'Weizen wächst hier', 'D', 8, 1, 4),
+    ('RHEIN', 'dt. Strom', 'D', 1, 2, 5),
+    ('PRIOR', 'Klosteroberer', 'D', 7, 2, 5),
+    ('ARIE', 'Opernlied', 'D', 1, 3, 4),
+    ('FUEGTE', 'setzte', 'D', 6, 3, 6),
+    ('MEERE', 'Atlantik und Pazifik', 'D', 1, 4, 5),
+    ('BIN', 'Ich ... dabei', 'D', 7, 4, 3),
+    ('ANREIZ', 'Ansporn', 'D', 1, 5, 6),
+    ('ABTES', 'Kloster des ...', 'D', 7, 6, 5),
+    ('IHM', 'Dativ von er', 'D', 1, 7, 3),
+    ('SOFA', 'Zum Fläzen', 'D', 5, 7, 4),
+    ('KAUFT', 'erwirbt', 'D', 1, 8, 5),
+    ('FROHE', 'Eine ... Botschaft', 'D', 7, 8, 5),
+    ('BERUHE', 'basiere', 'D', 2, 9, 6),
+    ('DEN', 'Über ... Wolken', 'D', 9, 9, 3),
+    ('DARIN', 'innen', 'D', 3, 10, 5),
+    ('EID', 'Schwur', 'D', 9, 10, 3),
+    ('KREUZT', 'schneidet', 'D', 1, 11, 6),
+    ('ARME', 'Mittellose', 'D', 8, 11, 4)
+  ) as v(wort, frage, dir, r, c, len)
+join woerter w on w.wort = v.wort
+left join fragen_varianten fv on fv.wort_id = w.id and fv.frage = v.frage;
+
+commit;
