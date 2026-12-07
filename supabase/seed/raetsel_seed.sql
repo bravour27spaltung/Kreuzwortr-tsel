@@ -8297,3 +8297,201 @@ join woerter w on w.wort = v.wort
 left join fragen_varianten fv on fv.wort_id = w.id and fv.frage = v.frage;
 
 commit;
+-- Automatisch erzeugt von tools/generator/generate_raetsel.py – nicht von Hand bearbeiten.
+-- Voraussetzung: Migrationen, gitter_vorlagen.sql, woerter_seed.sql, fragen_varianten_seed.sql eingespielt.
+-- Idempotent über raetsel.slug. Rätsel mit Prüfhinweisen werden als Entwurf angelegt.
+
+begin;
+
+-- r164-8x8-02
+with neu as (
+  insert into raetsel (slug, titel, gitter_id, status, schwierigkeit, veroeffentlicht_am)
+  select 'r164-8x8-02', 'Rätsel 164 · 8×8', g.id, 'veroeffentlicht', 1, now()
+  from gitter g where g.name = '8x8-02' order by g.id limit 1
+  on conflict (slug) do nothing
+  returning id
+)
+insert into fragen (raetsel_id, wort_id, frage_varianten_id, richtung, start_zeile, start_spalte, laenge)
+select neu.id, w.id, fv.id, v.dir, v.r, v.c, v.len
+from neu cross join (values
+    ('KAUM', 'schwerlich', 'A', 1, 4, 4),
+    ('ANBAU', 'Dran gebaut', 'A', 2, 1, 5),
+    ('FILMS', 'Ende des ...', 'A', 3, 1, 5),
+    ('REUE', 'Späte ...', 'A', 4, 1, 4),
+    ('ERHOB', 'stemmte', 'A', 5, 3, 5),
+    ('HAITI', 'Westteil Hispaniolas', 'A', 6, 3, 5),
+    ('AXT', 'Zum Holzhacken', 'A', 7, 1, 3),
+    ('TOT', 'Ohne Puls', 'A', 7, 5, 3),
+    ('AFRIKA', 'Heimat der Savannen', 'D', 2, 1, 6),
+    ('KNIE', 'Gelenk im Bein', 'D', 1, 2, 4),
+    ('BLUEHT', 'Der Flieder ...', 'D', 2, 3, 6),
+    ('KAMERA', 'Fotoapparat', 'D', 1, 4, 6),
+    ('AUS', 'Ein und ...', 'D', 1, 5, 3),
+    ('HIT', 'In den Charts', 'D', 5, 5, 3),
+    ('FOTO', 'Schnappschuss', 'D', 4, 6, 4),
+    ('MIR', 'Gib ... Zeit', 'D', 1, 7, 3),
+    ('BIT', 'Null oder Eins', 'D', 5, 7, 3)
+  ) as v(wort, frage, dir, r, c, len)
+join woerter w on w.wort = v.wort
+left join fragen_varianten fv on fv.wort_id = w.id and fv.frage = v.frage;
+
+-- r165-9x13-02
+with neu as (
+  insert into raetsel (slug, titel, gitter_id, status, schwierigkeit, veroeffentlicht_am)
+  select 'r165-9x13-02', 'Rätsel 165 · 9×13', g.id, 'veroeffentlicht', 2, now()
+  from gitter g where g.name = '9x13-02' order by g.id limit 1
+  on conflict (slug) do nothing
+  returning id
+)
+insert into fragen (raetsel_id, wort_id, frage_varianten_id, richtung, start_zeile, start_spalte, laenge)
+select neu.id, w.id, fv.id, v.dir, v.r, v.c, v.len
+from neu cross join (values
+    ('ALS', 'da, während', 'A', 1, 1, 3),
+    ('LOK', 'Zieht Waggons', 'A', 1, 6, 3),
+    ('IHM', 'Gib es ...', 'A', 1, 10, 3),
+    ('BIT', 'Null oder Eins', 'A', 2, 1, 3),
+    ('TABU', 'Darüber schweigt man', 'A', 2, 5, 4),
+    ('DUO', 'Zwei Mann stark', 'A', 2, 10, 3),
+    ('IGEL', 'Hat Stacheln', 'A', 3, 1, 4),
+    ('GERAETS', 'Bedienung des ...', 'A', 3, 6, 7),
+    ('TAGE', 'Sieben pro Woche', 'A', 4, 1, 4),
+    ('ERSTE', '... Hilfe', 'A', 4, 6, 5),
+    ('IRRE', 'Im Wahn befangen', 'A', 5, 4, 4),
+    ('RIESEN', 'Hünen', 'A', 6, 1, 6),
+    ('TEDDY', 'Kuschelbär', 'A', 6, 8, 5),
+    ('HITS', 'Schlager', 'A', 7, 2, 4),
+    ('TOTALE', 'völlige', 'A', 7, 7, 6),
+    ('ENDETE', 'hörte auf', 'A', 8, 1, 6),
+    ('DEREN', 'Eltern, ... Kind', 'A', 8, 8, 5),
+    ('ABITUR', 'Matura', 'D', 1, 1, 6),
+    ('LIGA', 'Spielklasse', 'D', 1, 2, 4),
+    ('IHN', 'Akkusativ von er', 'D', 6, 2, 3),
+    ('STEG', 'Ins Wasser ragend', 'D', 1, 3, 4),
+    ('EID', 'Hippokratischer ...', 'D', 6, 3, 3),
+    ('LEISTE', 'Latte', 'D', 3, 4, 6),
+    ('REST', 'Residuum', 'D', 5, 5, 4),
+    ('LAGERN', 'Vorräte ...', 'D', 1, 6, 6),
+    ('OBERE', 'Das ... Ende', 'D', 1, 7, 5),
+    ('KURS', 'Richtung des Schiffs', 'D', 1, 8, 4),
+    ('TOD', 'Ende des Lebens', 'D', 6, 8, 3),
+    ('ATMETE', 'Sie ... erleichtert', 'D', 3, 9, 6),
+    ('IDEE', 'Geistesblitz', 'D', 1, 10, 4),
+    ('DAR', 'Er stellt ...', 'D', 6, 10, 3),
+    ('HUT', 'Mit Krempe', 'D', 1, 11, 3),
+    ('EDLE', 'Eine ... Absicht', 'D', 5, 11, 4),
+    ('MOST', 'Obstsaft', 'D', 1, 12, 4),
+    ('YEN', 'Nippon-Währung', 'D', 6, 12, 3)
+  ) as v(wort, frage, dir, r, c, len)
+join woerter w on w.wort = v.wort
+left join fragen_varianten fv on fv.wort_id = w.id and fv.frage = v.frage;
+
+-- r166-12x12-03
+with neu as (
+  insert into raetsel (slug, titel, gitter_id, status, schwierigkeit, veroeffentlicht_am)
+  select 'r166-12x12-03', 'Rätsel 166 · 12×12', g.id, 'veroeffentlicht', 2, now()
+  from gitter g where g.name = '12x12-03' order by g.id limit 1
+  on conflict (slug) do nothing
+  returning id
+)
+insert into fragen (raetsel_id, wort_id, frage_varianten_id, richtung, start_zeile, start_spalte, laenge)
+select neu.id, w.id, fv.id, v.dir, v.r, v.c, v.len
+from neu cross join (values
+    ('SPART', 'legt zurück', 'A', 1, 1, 5),
+    ('KUNDE', 'Käufer', 'A', 1, 7, 5),
+    ('ALKOHOL', 'Promille-Quelle', 'A', 2, 1, 7),
+    ('AUF', 'offen', 'A', 2, 9, 3),
+    ('NETTE', 'Eine ... Geste', 'A', 3, 1, 5),
+    ('HOF', 'Hier gackern Hühner', 'A', 3, 9, 3),
+    ('DIE', 'Artikel (weibl.)', 'A', 4, 1, 3),
+    ('KEIN', '... Problem', 'A', 4, 5, 4),
+    ('EID', 'Schwur', 'A', 5, 5, 3),
+    ('LOK', 'Triebwagen', 'A', 5, 9, 3),
+    ('MEHR', '... oder weniger', 'A', 6, 1, 4),
+    ('LEIDET', 'Er ... still', 'A', 7, 5, 6),
+    ('GAR', 'Ganz und ...', 'A', 8, 1, 3),
+    ('INNEREN', 'inwendigen', 'A', 8, 5, 7),
+    ('EUREN', 'Possessiv (ihr)', 'A', 9, 1, 5),
+    ('NENNE', 'Ich ... Beispiele', 'A', 9, 7, 5),
+    ('BLICKTE', 'schaute', 'A', 10, 1, 7),
+    ('TOT', 'Ohne Puls', 'A', 10, 9, 3),
+    ('TANKS', 'Behälter', 'A', 11, 1, 5),
+    ('HERZ', 'Schlägt im Brustkorb', 'A', 11, 8, 4),
+    ('SAND', 'Körner am Strand', 'D', 1, 1, 4),
+    ('GEBT', '... acht!', 'D', 8, 1, 4),
+    ('PLEITE', 'Bankrott', 'D', 1, 2, 6),
+    ('AULA', 'Versammlungssaal', 'D', 8, 2, 4),
+    ('AKTE', '... X', 'D', 1, 3, 4),
+    ('HERRIN', 'Gebieterin', 'D', 6, 3, 6),
+    ('ROT', 'knallig', 'D', 1, 4, 3),
+    ('ECK', 'Winkel', 'D', 9, 4, 3),
+    ('THEKE', 'Tresen', 'D', 1, 5, 5),
+    ('LINKS', 'nicht rechts', 'D', 7, 5, 5),
+    ('EIGEN', 'Mein ... Haus', 'D', 4, 6, 5),
+    ('KLEID', 'Gewand', 'D', 1, 7, 5),
+    ('INNE', 'Amt ... haben', 'D', 7, 7, 4),
+    ('IDEE', 'Geistesblitz', 'D', 6, 8, 4),
+    ('NAH', 'Nur ein Katzensprung', 'D', 1, 9, 3),
+    ('ERNTE', 'Zeit der Mähdrescher', 'D', 7, 9, 5),
+    ('DUO', 'Paar', 'D', 1, 10, 3),
+    ('TENOR', 'Pavarotti war einer', 'D', 7, 10, 5),
+    ('EFFEKT', 'Wirkung', 'D', 1, 11, 6),
+    ('NETZ', 'Mit Maschen', 'D', 8, 11, 4)
+  ) as v(wort, frage, dir, r, c, len)
+join woerter w on w.wort = v.wort
+left join fragen_varianten fv on fv.wort_id = w.id and fv.frage = v.frage;
+
+-- r167-12x12-04
+with neu as (
+  insert into raetsel (slug, titel, gitter_id, status, schwierigkeit, veroeffentlicht_am)
+  select 'r167-12x12-04', 'Rätsel 167 · 12×12', g.id, 'veroeffentlicht', 2, now()
+  from gitter g where g.name = '12x12-04' order by g.id limit 1
+  on conflict (slug) do nothing
+  returning id
+)
+insert into fragen (raetsel_id, wort_id, frage_varianten_id, richtung, start_zeile, start_spalte, laenge)
+select neu.id, w.id, fv.id, v.dir, v.r, v.c, v.len
+from neu cross join (values
+    ('DIESELBE', 'die gleiche', 'A', 1, 1, 8),
+    ('INDES', 'jedoch', 'A', 2, 1, 5),
+    ('ACH', '... so!', 'A', 2, 7, 3),
+    ('ADELS', 'Wappen des ...', 'A', 3, 1, 5),
+    ('THEMA', 'Worum es geht', 'A', 3, 7, 5),
+    ('SILBE', 'Wortteil', 'A', 4, 1, 5),
+    ('TIER', 'Hund oder Katze', 'A', 4, 8, 4),
+    ('ENTFERNT', 'weitab', 'A', 5, 4, 8),
+    ('AUS', 'Ein und ...', 'A', 6, 9, 3),
+    ('WER', 'Fragewort (Person)', 'A', 7, 2, 3),
+    ('AESTE', 'Am Stamm gewachsen', 'A', 7, 6, 5),
+    ('LOGO', 'Emblem', 'A', 8, 1, 4),
+    ('BIT', 'Dualziffer', 'A', 8, 6, 3),
+    ('ABITUR', 'Matura', 'A', 9, 1, 6),
+    ('ETWA', 'vielleicht', 'A', 9, 8, 4),
+    ('DEM', 'Artikel (Dativ)', 'A', 10, 1, 3),
+    ('LAUF', '... der Dinge', 'A', 10, 8, 4),
+    ('EIER', 'Zum Frühstück gekocht', 'A', 11, 1, 4),
+    ('FUEGTE', 'setzte', 'A', 11, 6, 6),
+    ('DIAS', 'Für den Projektor', 'D', 1, 1, 4),
+    ('LADE', 'packe auf', 'D', 8, 1, 4),
+    ('INDIZ', 'Hinweis', 'D', 1, 2, 5),
+    ('WOBEI', 'Und dabei', 'D', 7, 2, 5),
+    ('EDEL', 'Von hoher Güte', 'D', 1, 3, 4),
+    ('REGIME', 'Herrschaft', 'D', 6, 3, 6),
+    ('SELBE', 'gleiche', 'D', 1, 4, 5),
+    ('ROT', 'Farbe der Liebe', 'D', 7, 4, 3),
+    ('ESSENZ', 'Konzentrat', 'D', 1, 5, 6),
+    ('ABRUF', 'Auf ... bereit', 'D', 7, 6, 5),
+    ('BAT', 'Er ... inständig', 'D', 1, 7, 3),
+    ('FREI', 'Nicht besetzt', 'D', 5, 7, 4),
+    ('ECHTE', '... Freunde', 'D', 1, 8, 5),
+    ('STELE', 'Gedenkstein', 'D', 7, 8, 5),
+    ('HEIRAT', 'Vor dem Standesamt', 'D', 2, 9, 6),
+    ('TAG', 'Guten ...', 'D', 9, 9, 3),
+    ('MENUE', 'Vorspeise bis Dessert', 'D', 3, 10, 5),
+    ('WUT', 'Rot vor ...', 'D', 9, 10, 3),
+    ('STARTS', 'Anfänge', 'D', 1, 11, 6),
+    ('SAFE', 'Im Hotelzimmer', 'D', 8, 11, 4)
+  ) as v(wort, frage, dir, r, c, len)
+join woerter w on w.wort = v.wort
+left join fragen_varianten fv on fv.wort_id = w.id and fv.frage = v.frage;
+
+commit;
