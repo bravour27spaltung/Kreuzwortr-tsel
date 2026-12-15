@@ -1334,5 +1334,37 @@
   "cols": 12,
   "schwierigkeit": 2,
   "status": "veroeffentlicht"
+ },
+ {
+  "id": "r168-8x8-02",
+  "titel": "Rätsel 168 · 8×8",
+  "rows": 8,
+  "cols": 8,
+  "schwierigkeit": 2,
+  "status": "veroeffentlicht"
+ },
+ {
+  "id": "r169-9x13-02",
+  "titel": "Rätsel 169 · 9×13",
+  "rows": 9,
+  "cols": 13,
+  "schwierigkeit": 2,
+  "status": "veroeffentlicht"
+ },
+ {
+  "id": "r170-12x12-04",
+  "titel": "Rätsel 170 · 12×12",
+  "rows": 12,
+  "cols": 12,
+  "schwierigkeit": 3,
+  "status": "veroeffentlicht"
+ },
+ {
+  "id": "r171-13x13-02",
+  "titel": "Rätsel 171 · 13×13",
+  "rows": 13,
+  "cols": 13,
+  "schwierigkeit": 2,
+  "status": "veroeffentlicht"
  }
 ]
